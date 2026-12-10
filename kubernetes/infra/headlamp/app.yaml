@@ -44,10 +44,10 @@ spec:
             create: true
             name: headlamp
           # Chart default binds this ServiceAccount to cluster-admin. With OIDC on,
-          # user requests carry the user's own id_token so per-user RBAC applies;
-          # tightening the SA grant (clusterRoleName) is a separate hardening step.
+          # user requests carry the user's own id_token so per-user RBAC applies
+          # (extras/rbac.yaml), and the SA itself needs no cluster-wide grant.
           clusterRoleBinding:
-            create: true
+            create: false
           config:
             baseURL: ""
             oidc:
