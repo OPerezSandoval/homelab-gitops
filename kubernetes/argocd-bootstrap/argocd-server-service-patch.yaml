@@ -1,0 +1,9 @@
+# The Service was switched to NodePort by hand (kubectl edit, 2026-06-30).
+# Git never set a type, so ArgoCD never reverted it. Pin ClusterIP here:
+# the UI is reached through the Tailscale ingress (argocd-ingress.yaml).
+apiVersion: v1
+kind: Service
+metadata:
+  name: argocd-server
+spec:
+  type: ClusterIP
