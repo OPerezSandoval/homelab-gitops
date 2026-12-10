@@ -1,6 +1,6 @@
 # Strategic-merge patch: maps the Authentik "argocd-admins" group to ArgoCD's
 # built-in admin role. Everyone else (incl. authenticated OIDC users) is readonly.
-# The local `admin` account still works independently of this.
+# The local `admin` account is disabled (argocd-cm-patch.yaml).
 apiVersion: v1
 kind: ConfigMap
 metadata:

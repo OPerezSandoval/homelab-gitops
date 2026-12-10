@@ -7,6 +7,9 @@ metadata:
   namespace: argo-gitops
 data:
   url: https://argocd.balinese-pentatonic.ts.net
+  # SSO only: the local admin account is disabled. Admin is the Authentik
+  # argocd-admins group (argocd-rbac-cm-patch.yaml).
+  admin.enabled: "false"
   oidc.config: |
     name: Authentik
     issuer: https://auth.archeflow.com/application/o/argocd/
