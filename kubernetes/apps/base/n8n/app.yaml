@@ -46,8 +46,8 @@ spec:
                 memory: 2048Mi
           ingress:
             enabled: true
-            annotations:
-              tailscale.com/funnel: "true"
+            # Tailnet-only. Public traffic (n8n.archeflow.com, incl. webhooks)
+            # already goes through the Cloudflare tunnel to the n8n Service.
             className: tailscale
             hosts:
               - host: n8n
