@@ -20,9 +20,12 @@ spec:
           image:
             registry: ghcr.io
             repository: backstage/backstage
-            # Demo image only publishes :latest. Pin to a digest before this is
-            # anything more than a prove-out — GitOps wants reproducible tags.
+            # Demo image only publishes :latest, so pin by digest (the chart
+            # gives digest precedence over tag). This is the digest that was
+            # running on 2026-12-10; before pinning, pods had drifted across
+            # three different :latest builds.
             tag: latest
+            digest: sha256:68f2025a3f2774e04d58a65a948ccd04a93ddab7b7977be850e9df6d3beae6e3
           # Restore the image's baked base config, which the chart otherwise drops:
           # it sets command: ["node", "packages/backend"], overriding the image CMD
           # ("node packages/backend --config app-config.yaml --config

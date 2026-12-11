@@ -20,7 +20,7 @@ permissions:
 env:
   # Keep in sync with the cluster: `kubectl version -o json | jq -r .serverVersion.gitVersion`
   # Too low flags valid new fields as errors; too high misses APIs removed in your version.
-  KUBERNETES_VERSION: '1.34.0'
+  KUBERNETES_VERSION: '1.36.0'
   KUSTOMIZE_VERSION: '5.7.1'
   KUBECONFORM_VERSION: '0.6.7'
 

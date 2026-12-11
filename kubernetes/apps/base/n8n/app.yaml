@@ -12,7 +12,7 @@ spec:
       helm:
         values: |
           image:
-            tag: "2.35.7"
+            tag: "2.50.9"
           main:
             config:
               n8n:

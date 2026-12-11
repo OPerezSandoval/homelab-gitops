@@ -36,6 +36,9 @@ images:
   # that behaviour would be a bad thing to debug twice.
   - name: alexxit/go2rtc
     newTag: "1.9.14"
+  # Base uses :stable; pin to the version that was running on 2026-12-10.
+  - name: ghcr.io/home-assistant/home-assistant
+    newTag: "2026.8.3"
   - name: operez11/home-assistant-backend
     newTag: "dev-92bd4cb"
   - name: operez11/home-assistant-frontend
