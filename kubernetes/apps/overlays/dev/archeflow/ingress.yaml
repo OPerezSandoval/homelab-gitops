@@ -1,9 +1,14 @@
+# Tailnet access only, deliberately no `tailscale.com/funnel` annotation.
+#
+# Public traffic reaches the site through the Cloudflare tunnel (archeflow.com,
+# dev.archeflow.com), where the WAF, IP blocks and rate limits apply. Funnel was
+# a second public door that bypassed all of that, and because nginx proxies
+# /api/* to n8n webhooks, it was a way to reach n8n around Cloudflare
+# (used by the 2026-12-11 n8n probe).
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: archeflow-site-ingress
-  annotations:
-    tailscale.com/funnel: "true"
 spec:
   ingressClassName: tailscale
   rules:
