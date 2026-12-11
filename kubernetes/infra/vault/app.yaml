@@ -15,6 +15,10 @@ spec:
         # belong here, inline, until that dead file is dealt with.
         values: |
           server:
+            # Was switched to NodePort by hand (kubectl edit, 2026-06-30); pin
+            # the chart default so ArgoCD enforces it. UI is via Tailscale ingress.
+            service:
+              type: ClusterIP
             dataStorage:
               # Moves Vault's file storage backend off the Pavilion's NFS export
               # onto the node's own disk. This is the change that finally lets the

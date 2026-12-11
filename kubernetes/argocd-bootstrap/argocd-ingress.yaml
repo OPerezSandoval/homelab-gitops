@@ -3,10 +3,8 @@ kind: Ingress
 metadata:
   name: argocd-ingress
   namespace: argo-gitops
-  annotations:
-    # Funnel exposes the ArgoCD UI on the public internet via Tailscale, not
-    # just the tailnet. Matches the other ingresses in this cluster.
-    tailscale.com/funnel: "true"
+  # Tailnet-only on purpose: no tailscale.com/funnel. The application
+  # controller is bound to cluster-admin, so ArgoCD access is cluster access.
 spec:
   ingressClassName: tailscale
   rules:
