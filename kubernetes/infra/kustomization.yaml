@@ -16,6 +16,7 @@ resources:
   - metallb-config
   - metrics-server
   - monitoring
+  - network-policies
   - nfs-provisioner
   - skyhook-connector
   - tailscale
