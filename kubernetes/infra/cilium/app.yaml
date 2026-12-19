@@ -30,6 +30,15 @@ spec:
           # Revisit if the physical NIC MTU changes or routing-mode moves to native.
           MTU: 1450
 
+          # TEMPORARY, for the NetworkPolicy rollout: Cilium evaluates every
+          # policy and logs what it WOULD drop (Hubble verdict AUDIT) but drops
+          # nothing. Watch for a few days, including the nightly backup jobs:
+          #   kubectl -n kube-system exec ds/cilium -c cilium-agent -- \
+          #     hubble observe --verdict AUDIT --since 24h
+          # then remove this line to start enforcing. Read only at agent start:
+          # after changing it, `kubectl -n kube-system rollout restart ds/cilium`.
+          policyAuditMode: true
+
           k8sServiceHost: 192.168.1.86
           k8sServicePort: 6443
           kubeProxyReplacement: true
