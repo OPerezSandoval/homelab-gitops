@@ -1,0 +1,31 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# One directory per namespace. See ../README.md.
+resources:
+  - archeflow-dev
+  - archeflow-prod
+  - argo-gitops
+  - authentik
+  - backstage
+  - backup-offsite
+  - cloudflare
+  - cnpg-system
+  - external-secrets-system
+  - headlamp
+  - helm-demo-dev
+  - helm-demo-prod
+  - home-assistant-prod
+  - kustomize-demo-dev
+  - kustomize-demo-prod
+  - local-path-storage
+  - medtracker-dev
+  - medtracker-prod
+  - metallb
+  - monitoring
+  - n8n
+  - nfs-provisioner
+  - rexireports-dev
+  - rexireports-prod
+  - skyhook-connector
+  - vault
