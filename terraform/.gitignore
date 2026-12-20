@@ -1,0 +1,18 @@
+# Provider plugins, re-downloaded by `terraform init`
+.terraform/
+
+# State: a full record of what Terraform manages, INCLUDING secrets
+# (OIDC client secrets will end up in here). Never commit it.
+*.tfstate
+*.tfstate.*
+
+# Variable files often hold secrets
+*.tfvars
+*.tfvars.json
+
+# Crash logs and saved plan files (plans can contain secrets too)
+crash.log
+crash.*.log
+*.tfplan
+
+# NOTE: .terraform.lock.hcl is intentionally NOT ignored — commit it.
