@@ -20,7 +20,7 @@ spec:
     #    from Vault via the ExternalSecret in extras/.
     - repoURL: https://skyhook-io.github.io/helm-charts
       chart: skyhook-connector
-      targetRevision: 1.3.25
+      targetRevision: 1.3.27
       helm:
         valuesObject:
           # ESO owns this Secret (extras/). The chart reads key SKYHOOK_API_KEY
