@@ -12,7 +12,7 @@ spec:
       helm:
         values: |
           image:
-            tag: "2.50.9"
+            tag: "3.7.6"
           main:
             config:
               n8n:
@@ -30,6 +30,10 @@ spec:
                     name: n8n-secrets
                     key: N8N_ENCRYPTION_KEY
               N8N_REINSTALL_MISSING_PACKAGES:
+                value: "true"
+              # v3 defaults this to false; the active "SNO Runbook Lead Capture"
+              # workflow uses the community n8n-nodes-tallyforms trigger.
+              N8N_UNVERIFIED_PACKAGES_ENABLED:
                 value: "true"
             persistence:
               enabled: true
