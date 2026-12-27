@@ -1,0 +1,14 @@
+# Names this instance in the header, tab title and home screen, so dev can't be
+# mistaken for prod. Prod leaves it unset and shows the default, "Med Tracker".
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medtracker
+spec:
+  template:
+    spec:
+      containers:
+        - name: medtracker
+          env:
+            - name: APP_NAME
+              value: medtracker-dev
