@@ -9,6 +9,9 @@ resources:
 - ingress.yaml
 - external-secret.yaml
 
+patches:
+- path: deployment-patch.yaml
+
 replicas:
 - count: 1
   name: medtracker
