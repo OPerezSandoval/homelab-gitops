@@ -17,4 +17,4 @@ replicas:
 
 images:
 - name: operez11/medtracker
-  newTag: v1.7.0
+  newTag: v1.7.1
