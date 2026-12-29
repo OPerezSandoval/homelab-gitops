@@ -18,4 +18,4 @@ replicas:
 
 images:
 - name: operez11/medtracker
-  newTag: dev-2f432ae
+  newTag: dev-28c98b7
